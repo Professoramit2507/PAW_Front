@@ -12,14 +12,14 @@
 //        <div>
 //         <h2 className='text-center text-2xl mt-6'>Latest Pet</h2>
 //          <div className='grid grid-cols-1 md:grid-cols-3 gap-10 mb-10 mt-4'>
-            
+
 //             {
 //                 pet.map (singlePet => 
 //                 <SinglePet key={singlePet._id} singlePet={singlePet}></SinglePet>)
 //             }
 //         </div>
 //            <div>
-     
+
 
 //      <section id="why-adopt" className="py-16 bg-green-50">
 //   <div className="max-w-5xl mx-auto px-4 text-center">
@@ -100,15 +100,15 @@
 // export default Latest_Pet;
 
 
-import React, { use } from "react";
+import React from "react";
 import SinglePet from "./SinglePet";
 import imgg from "../assets/images.jpg";
 import i1 from "../assets/download (11).jpg";
 import i2 from "../assets/download (12).jpg";
 import i3 from "../assets/download (13).jpg";
 
-const Latest_Pet = ({ latestPetPromise }) => {
-  const pet = use(latestPetPromise);
+const Latest_Pet = ({ latestPets }) => {
+  const pet = latestPets || [];
 
   return (
     <div className="mt-14">
@@ -167,7 +167,7 @@ const Latest_Pet = ({ latestPetPromise }) => {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[ 
+            {[
               { img: i1, name: "Sarah Khan", text: "Adopted Max and inspires others to adopt pets." },
               { img: i2, name: "Rafiq Ahmed", text: "Rescued Bella and spreads adoption awareness." },
               { img: i3, name: "Nadia Rahman", text: "Fosters pets until they find loving families." }

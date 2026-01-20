@@ -1,10 +1,8 @@
+"use client";
 import React, { useState } from 'react';
 import All_Card from './All_Card';
 
-const allPetCardPromise = fetch('https://pawmartserver.vercel.app/pets')
-  .then(res => res.json());
-
-const Pet_card = () => {
+const Pet_card = ({ allPets }) => {
   const [search, setSearch] = useState('');
 
   return (
@@ -23,7 +21,7 @@ const Pet_card = () => {
       </div>
 
       <div>
-        <All_Card allPetCardPromise={allPetCardPromise} search={search} />
+        <All_Card allPets={allPets} search={search} />
       </div>
     </div>
   );

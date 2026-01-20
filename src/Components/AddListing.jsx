@@ -1,3 +1,4 @@
+"use client";
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../Context/AuthContext";
 import toast, { Toaster } from "react-hot-toast";
@@ -64,7 +65,7 @@ const AddListing = () => {
     <div className="max-w-2xl mx-auto mt-10 p-8 bg-gradient-to-r from-pink-100 via-purple-100 to-indigo-100 rounded-3xl shadow-2xl border border-pink-200">
       <Toaster position="top-center" reverseOrder={false} />
       <h2 className="text-3xl font-extrabold text-center text-pink-600 mb-8 animate-bounce">
-         Add Your Listing 
+        Add Your Listing
       </h2>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -113,9 +114,8 @@ const AddListing = () => {
             min="0"
             readOnly={formData.category === "Pets"}
             placeholder="Enter price"
-            className={`w-full px-4 py-3 rounded-2xl border-2 border-green-300 focus:ring-2 focus:ring-green-400 focus:outline-none transition transform hover:scale-105 ${
-              formData.category === "Pets" ? "bg-gray-100" : "bg-green-50"
-            }`}
+            className={`w-full px-4 py-3 rounded-2xl border-2 border-green-300 focus:ring-2 focus:ring-green-400 focus:outline-none transition transform hover:scale-105 ${formData.category === "Pets" ? "bg-gray-100" : "bg-green-50"
+              }`}
           />
           {formData.category === "Pets" && (
             <small className="text-gray-600 italic">Price is 0 for Pets</small>
@@ -201,7 +201,7 @@ const AddListing = () => {
           type="submit"
           className="w-full py-3 rounded-3xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-extrabold text-xl hover:scale-110 transition transform shadow-2xl animate-bounce"
         >
-           Submit
+          Submit
         </button>
       </form>
     </div>

@@ -1,11 +1,13 @@
+"use client";
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../Context/AuthContext";
-import { useNavigate, Link } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Swal from "sweetalert2"; // Import SweetAlert2
 
 const Login = () => {
   const { signInWithGoogle, signInUser } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,7 +34,7 @@ const Login = () => {
           title: "Login Successful",
           text: "Welcome back!",
         }).then(() => {
-          navigate("/"); // Redirect after the success alert is closed
+          router.push("/"); // Redirect after the success alert is closed
         });
       })
       .catch((err) => {
@@ -53,7 +55,7 @@ const Login = () => {
           title: "Google Login Successful",
           text: "Welcome back!",
         }).then(() => {
-          navigate("/"); // Redirect after the success alert is closed
+          router.push("/"); // Redirect after the success alert is closed
         });
       })
       .catch((error) => {
@@ -146,7 +148,7 @@ const Login = () => {
 
         <p className="mt-6 text-center text-gray-600">
           Don’t have an account?{" "}
-          <Link to="/register" className="text-indigo-600 hover:underline">
+          <Link href="/register" className="text-indigo-600 hover:underline">
             Register here
           </Link>
         </p>

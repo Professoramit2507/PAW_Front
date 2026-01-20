@@ -1,15 +1,27 @@
-import React, { use } from 'react';
+"use client";
+import React, { useContext, useEffect } from "react";
 import { AuthContext } from "../Context/AuthContext";
-import { Navigate } from 'react-router';
+import { useRouter } from "next/navigation";
 
-const PrivateRoute = ({children}) => {
-    const {user} = use(AuthContext)
+const PrivateRoute = ({ children }) => {
+  const { user, loading } = useContext(AuthContext);
+  const router = useRouter();
 
-    if(user) {
-        return children
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
     }
+  }, [user, loading, router]);
 
-    return <Navigate to='/login'></Navigate>
+  if (loading) {
+    return <div className="flex justify-center items-center h-screen"><span className="loading loading-spinner loading-lg"></span></div>;
+  }
+
+  if (user) {
+    return children;
+  }
+
+  return null;
 };
 
 export default PrivateRoute;

@@ -1,0 +1,41 @@
+
+> pawmart_client_front@0.0.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+/*! 🌼 daisyUI 5.4.7 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+✓ Compiled successfully in 8.2s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/19) ...
+Error occurred prerendering page "/blog". Read more: https://nextjs.org/docs/messages/prerender-error
+Error [FirebaseError]: Firebase: Error (auth/invalid-api-key).
+    at aZ (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:29825)
+    at a$ (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:29874)
+    at I.instanceFactory (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:78938)
+    at K.getOrInitializeService (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:10338)
+    at K.initialize (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:9740)
+    at <unknown> (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:80265)
+    at <unknown> (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:80294)
+    at module evaluation (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\src_Context_AuthProvider_jsx_b878ff62._.js:1:81386)
+    at instantiateModule (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\[turbopack]_runtime.js:740:9)
+    at getOrInstantiateModuleFromParent (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\[turbopack]_runtime.js:763:12) {
+  code: 'auth/invalid-api-key',
+  customData: [Object],
+  digest: '882366930'
+}
+Export encountered an error on /(site)/blog/page: /blog, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

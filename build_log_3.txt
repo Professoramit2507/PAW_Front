@@ -1,0 +1,197 @@
+
+> pawmart_client_front@0.0.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+/*! 🌼 daisyUI 5.4.7 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+
+> Build error occurred
+Error: Turbopack build failed with 9 errors:
+./src/Components/Pet_card.jsx:4:1
+Ecmascript file had an error
+[0m [90m 2 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 3 |[39m
+[31m[1m>[22m[39m[90m 4 |[39m [32m"use client"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 5 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 7 |[39m[0m
+
+The "use client" directive must be placed before other expressions. Move it to the top of the file to resolve this issue.
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/Components/Pet_card.jsx:1:17
+Ecmascript file had an error
+[0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m   |[39m                 [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 2 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 3 |[39m
+ [90m 4 |[39m [32m"use client"[39m[33m;[39m[0m
+
+You're importing a component that needs `useState`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/Components/Pet_card.jsx:5:17
+Ecmascript file had an error
+[0m [90m 3 |[39m
+ [90m 4 |[39m [32m"use client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m   |[39m                 [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 6 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 7 |[39m
+ [90m 8 |[39m [36mconst[39m [33mPet_card[39m [33m=[39m ({ allPets }) [33m=>[39m {[0m
+
+You're importing a component that needs `useState`. This React Hook only works in a Client Component. To fix, mark the file (or its parent) with the `"use client"` directive.
+
+ Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+
+
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/Components/Pet_card.jsx:6:8
+Ecmascript file had an error
+[0m [90m 4 |[39m [32m"use client"[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m   |[39m        [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m
+ [90m 8 |[39m [36mconst[39m [33mPet_card[39m [33m=[39m ({ allPets }) [33m=>[39m {
+ [90m 9 |[39m   [36mconst[39m [search[33m,[39m setSearch] [33m=[39m useState([32m''[39m)[33m;[39m[0m
+
+the name `All_Card` is defined multiple times
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/Components/Pet_card.jsx:5:8
+Ecmascript file had an error
+[0m [90m 3 |[39m
+ [90m 4 |[39m [32m"use client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m   |[39m        [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 6 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 7 |[39m
+ [90m 8 |[39m [36mconst[39m [33mPet_card[39m [33m=[39m ({ allPets }) [33m=>[39m {[0m
+
+the name `React` is defined multiple times
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/Components/Pet_card.jsx:5:17
+Ecmascript file had an error
+[0m [90m 3 |[39m
+ [90m 4 |[39m [32m"use client"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m   |[39m                 [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 6 |[39m [36mimport[39m [33mAll_Card[39m [36mfrom[39m [32m'./All_Card'[39m[33m;[39m
+ [90m 7 |[39m
+ [90m 8 |[39m [36mconst[39m [33mPet_card[39m [33m=[39m ({ allPets }) [33m=>[39m {[0m
+
+the name `useState` is defined multiple times
+
+Import trace:
+  Server Component:
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+
+./src/app/dashboard/layout.tsx:1:1
+Module not found: Can't resolve '../../../Components/Layout/DashboardLayout'
+[0m[31m[1m>[22m[39m[90m 1 |[39m [36mimport[39m [33mDashboardLayout[39m [36mfrom[39m [32m"../../../Components/Layout/DashboardLayout"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 2 |[39m [36mimport[39m [33mPrivateRoute[39m [36mfrom[39m [32m"../../../Routes/PrivateRoute"[39m[33m;[39m
+ [90m 3 |[39m
+ [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mLayout[39m({ children }) {[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/layout.tsx:2:1
+Module not found: Can't resolve '../../../Routes/PrivateRoute'
+[0m [90m 1 |[39m [36mimport[39m [33mDashboardLayout[39m [36mfrom[39m [32m"../../../Components/Layout/DashboardLayout"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m [33mPrivateRoute[39m [36mfrom[39m [32m"../../../Routes/PrivateRoute"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 3 |[39m
+ [90m 4 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mLayout[39m({ children }) {
+ [90m 5 |[39m     [36mreturn[39m ([0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/Components/CardAll.jsx:5:1
+Module not found: Can't resolve 'react-router'
+[0m [90m 3 |[39m
+ [90m 4 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m"react"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m { [33mLink[39m } [36mfrom[39m [32m"react-router"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 6 |[39m
+ [90m 7 |[39m [36mconst[39m [33mCardAll[39m [33m=[39m ({ card }) [33m=>[39m {
+ [90m 8 |[39m   [36mreturn[39m ([0m
+
+
+
+Import trace:
+  Server Component:
+    ./src/Components/CardAll.jsx
+    ./src/Components/All_Card.jsx
+    ./src/Components/Pet_card.jsx
+    ./src/app/(site)/pet_card/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/Components/Pet_card.jsx:4:1)
+    at <unknown> (./src/Components/Pet_card.jsx:1:17)
+    at <unknown> (./src/Components/Pet_card.jsx:5:17)
+    at <unknown> (./src/Components/Pet_card.jsx:6:8)
+    at <unknown> (./src/Components/Pet_card.jsx:5:8)
+    at <unknown> (./src/Components/Pet_card.jsx:5:17)
+    at <unknown> (./src/app/dashboard/layout.tsx:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/layout.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/Components/CardAll.jsx:5:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

@@ -1,3 +1,4 @@
+"use client";
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Context/AuthContext";
 import jsPDF from "jspdf";
@@ -99,9 +100,8 @@ const MyBids = () => {
             {bids.map((bid, idx) => (
               <tr
                 key={bid._id}
-                className={`transition-transform transform hover:scale-105 ${
-                  idx % 2 === 0 ? "bg-purple-50" : "bg-pink-50"
-                }`}
+                className={`transition-transform transform hover:scale-105 ${idx % 2 === 0 ? "bg-purple-50" : "bg-pink-50"
+                  }`}
               >
                 <td className="py-2 px-2 font-medium">{bid.Product_name}</td>
                 <td className="py-2 px-2">{bid.Buyer_name}</td>

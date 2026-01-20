@@ -1,57 +1,62 @@
+"use client";
 import React, { useContext } from "react";
-import { Link, NavLink, Outlet } from "react-router";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AuthContext } from "../../Context/AuthContext";
 
-const DashboardLayout = () => {
+const DashboardLayout = ({ children }) => {
   const { user, signOutUser } = useContext(AuthContext);
+  const pathname = usePathname();
 
   const role = user?.role || "user";
 
-  const linkStyle = ({ isActive }) =>
-    isActive
+  const getLinkClass = (path) => {
+    const isActive = pathname === path;
+    return isActive
       ? "block px-4 py-2 !no-underline rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold shadow"
       : "block px-4 py-2 !no-underline rounded-lg hover:bg-gradient-to-r hover:from-green-100 hover:to-emerald-100 transition";
+  };
 
   return (
     <div className="min-h-screen flex bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
       {/* Sidebar */}
       <aside className="w-64 bg-white shadow-2xl p-6 flex flex-col">
-        <Link to="/" className="mb-8">
+        <Link href="/" className="mb-8 select-none cursor-pointer">
           <h2 className="text-3xl !no-underline font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
             PawMart
           </h2>
         </Link>
 
         <nav className="flex-1 space-y-3 x">
-          <NavLink to="/dashboard" end className={linkStyle}>
+          <Link href="/dashboard" className={getLinkClass("/dashboard")}>
             Dashboard Home
-          </NavLink>
+          </Link>
 
-          <NavLink to="/dashboard/profile" className={linkStyle}>
+          <Link href="/dashboard/profile" className={getLinkClass("/dashboard/profile")}>
             Profile
-          </NavLink>
+          </Link>
 
           {/* USER MENU */}
-          <NavLink to="mybids" className={linkStyle}>
+          <Link href="/dashboard/mybids" className={getLinkClass("/dashboard/mybids")}>
             My Orders
-          </NavLink>
+          </Link>
 
-          <NavLink to="listingDetails" className={linkStyle}>
+          <Link href="/dashboard/listingDetails" className={getLinkClass("/dashboard/listingDetails")}>
             My Pets
-          </NavLink>
+          </Link>
 
           {/* ADMIN MENU */}
           {role === "admin" && (
             <>
-              <NavLink to="/dashboard/manage-users" className={linkStyle}>
+              <Link href="/dashboard/manage-users" className={getLinkClass("/dashboard/manage-users")}>
                 Manage Users
-              </NavLink>
-              <NavLink to="/dashboard/manage-pets" className={linkStyle}>
+              </Link>
+              <Link href="/dashboard/manage-pets" className={getLinkClass("/dashboard/manage-pets")}>
                 Manage Pets
-              </NavLink>
-              <NavLink to="/dashboard/all-orders" className={linkStyle}>
+              </Link>
+              <Link href="/dashboard/all-orders" className={getLinkClass("/dashboard/all-orders")}>
                 All Orders
-              </NavLink>
+              </Link>
             </>
           )}
         </nav>
@@ -79,8 +84,8 @@ const DashboardLayout = () => {
           </div>
         </div>
 
-        {/* Outlet */}
-        <Outlet />
+        {/* Content */}
+        {children}
       </main>
     </div>
   );

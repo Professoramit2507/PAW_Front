@@ -1,9 +1,7 @@
 import React from 'react';
-import { useLoaderData } from 'react-router-dom';
 
 const Pets = () => {
-  const data = useLoaderData();
-  console.log(data);
+  // const data = useLoaderData();
 
   return (
     <div className=''>

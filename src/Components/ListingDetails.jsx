@@ -1,7 +1,8 @@
+"use client";
 import React, { useContext, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../Context/AuthContext";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const ListingDetails = () => {
   const { user } = useContext(AuthContext);
@@ -102,9 +103,8 @@ const ListingDetails = () => {
               {listings.map((listing, idx) => (
                 <tr
                   key={listing._id}
-                  className={`transition-transform transform hover:scale-105 ${
-                    idx % 2 === 0 ? "bg-purple-50" : "bg-pink-50"
-                  }`}
+                  className={`transition-transform transform hover:scale-105 ${idx % 2 === 0 ? "bg-purple-50" : "bg-pink-50"
+                    }`}
                 >
                   <td className="py-3 px-4">
                     <img

@@ -1,10 +1,11 @@
+"use client";
 import React, { useContext, useState } from "react";
-import { useLoaderData } from "react-router-dom";
+// import { useLoaderData } from "react-router-dom"; // Removed
 import Swal from "sweetalert2";
 import { AuthContext } from "../Context/AuthContext";
 
-const CardDetails = () => {
-  const pet = useLoaderData();
+const CardDetails = ({ pet }) => {
+  // const pet = useLoaderData(); // Removed
   const { user } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -163,11 +164,10 @@ const CardDetails = () => {
                     value={pet.category === "Pets" ? 1 : "1"}
                     readOnly={pet.category === "Pets"}
                     min="1"
-                    className={`input input-bordered w-full rounded-md shadow-sm ${
-                      pet.category === "Pets"
+                    className={`input input-bordered w-full rounded-md shadow-sm ${pet.category === "Pets"
                         ? "bg-gray-100 cursor-not-allowed"
                         : ""
-                    }`}
+                      }`}
                   />
                 </div>
 

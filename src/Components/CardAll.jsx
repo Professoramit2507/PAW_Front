@@ -2,7 +2,7 @@
 
 
 import React from "react";
-import { Link } from "react-router";
+import Link from "next/link";
 
 const CardAll = ({ card }) => {
   return (
@@ -59,7 +59,7 @@ const CardAll = ({ card }) => {
         </p>
 
         {/* Button */}
-        <Link to={`/cardDetails/${card._id}`} className="mt-auto">
+        <Link href={`/cardDetails/${card._id}`} className="mt-auto">
           <button
             className="w-full mt-5 py-2.5 rounded-full text-white font-semibold
             bg-gradient-to-r from-purple-500 to-pink-500

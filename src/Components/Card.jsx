@@ -1,4 +1,5 @@
 
+"use client";
 
 import React from "react";
 import Carousel from "react-bootstrap/Carousel";
@@ -6,10 +7,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import Catagories from "./Catagories";
 import Latest_Pet from "./Latest_Pet";
 
-const latestPetPromise = fetch("https://pawmartserver.vercel.app/latest_pet")
-  .then(res => res.json());
-
-function UncontrolledExample() {
+function UncontrolledExample({ latestPets }) {
   return (
     <div className="w-11/12 mx-auto">
       <Carousel className="mt-10 mb-14 rounded-2xl overflow-hidden shadow-xl">
@@ -87,7 +85,7 @@ function UncontrolledExample() {
 
       {/* Latest Pets */}
       <div className="mt-10">
-        <Latest_Pet latestPetPromise={latestPetPromise} />
+        <Latest_Pet latestPets={latestPets} />
       </div>
     </div>
   );

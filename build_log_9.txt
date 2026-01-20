@@ -1,0 +1,54 @@
+
+> pawmart_client_front@0.0.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env.local, .env
+
+  Creating an optimized production build ...
+/*! 🌼 daisyUI 5.4.7 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+✓ Compiled successfully in 8.2s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/19) ...
+  Generating static pages using 11 workers (4/19) 
+  Generating static pages using 11 workers (9/19) 
+  Generating static pages using 11 workers (14/19) 
+✓ Generating static pages using 11 workers (19/19) in 604.8ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /blog
+├ ƒ /cardDetails/[id]
+├ ○ /dashboard
+├ ○ /dashboard/listingDetails
+├ ○ /dashboard/mybids
+├ ○ /dashboard/profile
+├ ○ /listingDetails
+├ ○ /listingProduct
+├ ○ /login
+├ ○ /mybids
+├ ƒ /pet_card
+├ ○ /petacc
+├ ○ /petcare
+├ ○ /petfood
+├ ○ /pets
+└ ○ /register
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

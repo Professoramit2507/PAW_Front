@@ -31,8 +31,8 @@
 //         <p className="text-gray-600 mb-4">{singlePet.description}</p>
 
 //          <Link to={`/cardDetails/${singlePet._id}`}>
-//           <button className="bg-blue-600 hover:bg-blue-700 text-white 
-//           font-semibold 
+//           <button className="bg-blue-600 hover:bg-blue-700 text-white
+//           font-semibold
 //           py-2 px-4 rounded w-full transition-colors duration-300">
 //             See Details
 //           </button>
@@ -44,10 +44,8 @@
 
 // export default SinglePet;
 
-
-
 import React from "react";
-import { Link } from "react-router";
+import Link from "next/link";
 
 const SinglePet = ({ singlePet }) => {
   return (
@@ -103,15 +101,19 @@ const SinglePet = ({ singlePet }) => {
         </p>
 
         {/* Button */}
-        <Link to={`/cardDetails/${singlePet._id}`} className="mt-auto">
-          <button
-            className="w-full mt-5 py-2.5 rounded-full text-white font-semibold
-            bg-gradient-to-r from-green-500 to-emerald-600
-            hover:from-green-600 hover:to-emerald-700
-            transition duration-300 shadow-md hover:shadow-lg"
-          >
-            See Details
-          </button>
+        <Link href={`/cardDetails/${singlePet._id}`} className="mt-auto">
+          {singlePet?._id && (
+            <Link href={`/cardDetails/${singlePet._id}`} className="mt-auto">
+              <button
+                className="w-full mt-5 py-2.5 rounded-full text-white font-semibold
+      bg-gradient-to-r from-green-500 to-emerald-600
+      hover:from-green-600 hover:to-emerald-700
+      transition duration-300 shadow-md hover:shadow-lg"
+              >
+                See Details
+              </button>
+            </Link>
+          )}
         </Link>
       </div>
     </div>
@@ -119,4 +121,3 @@ const SinglePet = ({ singlePet }) => {
 };
 
 export default SinglePet;
-

@@ -1,0 +1,12 @@
+
+> pawmart_client_front@0.0.0 build
+> next build
+
+⚠ `eslint` configuration in next.config.mjs is no longer supported. See more info here: https://nextjs.org/docs/app/api-reference/cli/next#next-lint-options
+⚠ Invalid next.config.mjs options detected: 
+⚠     Unrecognized key(s) in object: 'eslint'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+
+> Build error occurred
+Error: > `pages` and `app` directories should be under the same folder
+    at ignore-listed frames

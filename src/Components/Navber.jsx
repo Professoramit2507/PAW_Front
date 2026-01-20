@@ -1,20 +1,25 @@
+"use client";
 import React, { useContext } from "react";
-import { Link, NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import logoPng from "../assets/download.png";
 import { AuthContext } from "../Context/AuthContext";
 import { motion } from "framer-motion";
 
 const Navbar = () => {
   const { user, signOutUser } = useContext(AuthContext);
+  const pathname = usePathname();
 
   const handleSignOut = () => {
     signOutUser().catch((error) => console.log(error.message));
   };
 
-  const navLinkStyle = ({ isActive }) =>
-    isActive
+  const getLinkClass = (path) => {
+    const isActive = pathname === path;
+    return isActive
       ? "text-white bg-gradient-to-r from-green-500 to-emerald-600 px-4 py-2 rounded-lg !no-underline"
       : "hover:text-green-600 transition !no-underline";
+  };
 
   return (
     <motion.nav
@@ -34,17 +39,17 @@ const Navbar = () => {
             tabIndex={0}
             className="menu dropdown-content mt-3 p-3 shadow bg-base-100 rounded-box w-52 space-y-2"
           >
-            <li><NavLink to="/" className={navLinkStyle}>Home</NavLink></li>
-            <li><NavLink to="/pet_card" className={navLinkStyle}>Pets & Supplies</NavLink></li>
-            <li><NavLink to="/about" className={navLinkStyle}>About</NavLink></li>
-            <li><NavLink to="/blog" className={navLinkStyle}>Blog</NavLink></li>
+            <li><Link href="/" className={getLinkClass("/")}>Home</Link></li>
+            <li><Link href="/pet_card" className={getLinkClass("/pet_card")}>Pets & Supplies</Link></li>
+            <li><Link href="/about" className={getLinkClass("/about")}>About</Link></li>
+            <li><Link href="/blog" className={getLinkClass("/blog")}>Blog</Link></li>
 
             {user && (
               <>
-                <li><NavLink to="/mybids" className={navLinkStyle}>My Bids</NavLink></li>
-                <li><NavLink to="/listingProduct" className={navLinkStyle}>Listing</NavLink></li>
-                <li><NavLink to="/listingDetails" className={navLinkStyle}>Details</NavLink></li>
-                <li><NavLink to="/dashboard" className={navLinkStyle}>Dashboard</NavLink></li>
+                <li><Link href="/mybids" className={getLinkClass("/mybids")}>My Bids</Link></li>
+                <li><Link href="/listingProduct" className={getLinkClass("/listingProduct")}>Listing</Link></li>
+                <li><Link href="/listingDetails" className={getLinkClass("/listingDetails")}>Details</Link></li>
+                <li><Link href="/dashboard" className={getLinkClass("/dashboard")}>Dashboard</Link></li>
               </>
             )}
 
@@ -59,13 +64,13 @@ const Navbar = () => {
               ) : (
                 <>
                   <Link
-                    to="/login"
+                    href="/login"
                     className="block px-3 py-2 rounded-lg mb-1 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold"
                   >
                     Login
                   </Link>
                   <Link
-                    to="/register"
+                    href="/register"
                     className="block px-3 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold"
                   >
                     Register
@@ -77,26 +82,26 @@ const Navbar = () => {
         </div>
 
         {/* Logo */}
-        <img src={logoPng} className="w-14" alt="Logo" />
-        <NavLink to="/" className="text-2xl font-bold text-green-600 !no-underline">
+        <img src={logoPng.src} className="w-14" alt="Logo" />
+        <Link href="/" className="text-2xl font-bold text-green-600 !no-underline">
           PawMart
-        </NavLink>
+        </Link>
       </div>
 
       {/* Desktop Menu */}
       <div className="hidden lg:flex flex-grow items-center justify-between">
         <ul className="menu menu-horizontal gap-12 text-lg font-medium">
-          <li><NavLink to="/" className={navLinkStyle}>Home</NavLink></li>
-          <li><NavLink to="/pet_card" className={navLinkStyle}>Pets & Supplies</NavLink></li>
-          <li><NavLink to="/about" className={navLinkStyle}>About</NavLink></li>
-          <li><NavLink to="/blog" className={navLinkStyle}>Blog</NavLink></li>
+          <li><Link href="/" className={getLinkClass("/")}>Home</Link></li>
+          <li><Link href="/pet_card" className={getLinkClass("/pet_card")}>Pets & Supplies</Link></li>
+          <li><Link href="/about" className={getLinkClass("/about")}>About</Link></li>
+          <li><Link href="/blog" className={getLinkClass("/blog")}>Blog</Link></li>
 
           {user && (
             <>
-              <li><NavLink to="/mybids" className={navLinkStyle}>My Bids</NavLink></li>
-              <li><NavLink to="/listingProduct" className={navLinkStyle}>Listing</NavLink></li>
-              <li><NavLink to="/listingDetails" className={navLinkStyle}>Details</NavLink></li>
-              <li><NavLink to="/dashboard" className={navLinkStyle}>Dashboard</NavLink></li>
+              <li><Link href="/mybids" className={getLinkClass("/mybids")}>My Bids</Link></li>
+              <li><Link href="/listingProduct" className={getLinkClass("/listingProduct")}>Listing</Link></li>
+              <li><Link href="/listingDetails" className={getLinkClass("/listingDetails")}>Details</Link></li>
+              <li><Link href="/dashboard" className={getLinkClass("/dashboard")}>Dashboard</Link></li>
             </>
           )}
         </ul>
@@ -113,13 +118,13 @@ const Navbar = () => {
           ) : (
             <>
               <Link
-                to="/login"
+                href="/login"
                 className="px-5 py-2 rounded-full font-semibold bg-gradient-to-r from-green-500 to-emerald-600 text-white"
               >
                 Login
               </Link>
               <Link
-                to="/register"
+                href="/register"
                 className="px-5 py-2 rounded-full font-semibold bg-gradient-to-r from-purple-500 to-pink-600 text-white"
               >
                 Register

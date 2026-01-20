@@ -23,3 +23,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+
+# Next.js
+.next/
+out/
+
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.local
+
+# logs
+*.log

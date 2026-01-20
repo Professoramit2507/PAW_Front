@@ -1,0 +1,33 @@
+
+> pawmart_client_front@0.0.0 build
+> next build
+
+▲ Next.js 16.1.4 (Turbopack)
+- Environments: .env.local, .env
+
+  Creating an optimized production build ...
+/*! 🌼 daisyUI 5.4.7 */
+Found 1 warning while optimizing generated CSS:
+
+[2m│ }[22m
+[2m│ @layer base {[22m
+[2m│[22m   @property --radialprogress {
+[2m┆[22m            [33m[2m^--[22m Unknown at rule: @property[39m
+[2m┆[22m
+[2m│     syntax: "<percentage>";[22m
+[2m│     inherits: true;[22m
+
+✓ Compiled successfully in 8.2s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/19) ...
+  Generating static pages using 11 workers (4/19) 
+  Generating static pages using 11 workers (9/19) 
+Error occurred prerendering page "/pets". Read more: https://nextjs.org/docs/messages/prerender-error
+ReferenceError: data is not defined
+    at c (P:\PRG HERO\PawMArt\PawMart_Client_Front\.next\server\chunks\ssr\_d3ebba93._.js:1:249)
+    at stringify (<anonymous>) {
+  digest: '3545998615'
+}
+Export encountered an error on /(site)/pets/page: /pets, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
